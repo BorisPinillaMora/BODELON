@@ -58,10 +58,30 @@ const workCategories = [
   },
 ];
 
-const projectGrid = document.querySelector('.grid');
+const catalogCarousel = document.querySelector('.catalog-carousel');
+const projectGrid = document.querySelector('.catalog-projects');
 
-if (projectGrid) {
+if (catalogCarousel && projectGrid) {
   workCategories.forEach(({ folder, label, files }) => {
+    const categoryButton = document.createElement('button');
+    const categoryLabel = document.createElement('span');
+    const count = document.createElement('span');
+    const backgroundImage = `assets/trabajos/${folder}/${encodeURIComponent(files[0])}`;
+
+    categoryButton.className = 'catalog-card';
+    categoryButton.type = 'button';
+    categoryButton.dataset.category = folder;
+    categoryButton.setAttribute('aria-pressed', 'false');
+    categoryButton.setAttribute('aria-controls', 'catalog-projects');
+    categoryButton.style.backgroundImage = `linear-gradient(180deg, rgba(13, 16, 22, 0.06) 10%, rgba(13, 16, 22, 0.12) 42%, rgba(13, 16, 22, 0.8) 100%), url("${backgroundImage}")`;
+
+    categoryLabel.className = 'catalog-label';
+    categoryLabel.textContent = label;
+    count.className = 'catalog-count';
+    count.textContent = String(files.length).padStart(2, '0');
+    count.setAttribute('aria-hidden', 'true');
+    categoryButton.append(categoryLabel, count);
+
     files.forEach((file, index) => {
       const title = `${label} ${String(index + 1).padStart(2, '0')}`;
       const imagePath = `assets/trabajos/${folder}/${encodeURIComponent(file)}`;
@@ -76,7 +96,6 @@ if (projectGrid) {
       card.className = 'project reveal';
       card.dataset.cat = folder;
       card.dataset.title = title;
-      card.dataset.desc = `Una muestra de nuestro trabajo de ${label.toLowerCase()}, producido con cuidado en cada detalle.`;
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
       card.setAttribute('aria-label', `Ver imagen: ${title}`);
@@ -101,43 +120,38 @@ if (projectGrid) {
 
       info.append(viewIcon);
       card.append(image, info);
+      card.hidden = true;
       projectGrid.append(card);
     });
+
+    categoryButton.addEventListener('click', () => {
+      const shouldShowCategory = categoryButton.getAttribute('aria-pressed') !== 'true';
+
+      catalogCarousel.querySelectorAll('.catalog-card').forEach((button) => {
+        const isSelected = button === categoryButton && shouldShowCategory;
+        button.setAttribute('aria-pressed', String(isSelected));
+      });
+
+      projectGrid.querySelectorAll('.project').forEach((project) => {
+        const isSelected = shouldShowCategory && project.dataset.cat === folder;
+        project.hidden = !isSelected;
+        if (isSelected) {
+          project.classList.remove('show');
+          requestAnimationFrame(() => project.classList.add('show'));
+        }
+      });
+    });
+
+    catalogCarousel.append(categoryButton);
   });
 }
 
-// Filtra las tarjetas de proyectos según la categoría del botón seleccionado.
-const filters = document.querySelectorAll('.filter');
 const projects = document.querySelectorAll('.project');
 
-filters.forEach((button) => {
-  button.addEventListener('click', () => {
-    filters.forEach((filter) => {
-      filter.classList.remove('active');
-      filter.setAttribute('aria-pressed', 'false');
-    });
-    button.classList.add('active');
-    button.setAttribute('aria-pressed', 'true');
-
-    const currentFilter = button.dataset.filter;
-
-    projects.forEach((project) => {
-      const shouldShow = currentFilter === 'all' || project.dataset.cat === currentFilter;
-      project.hidden = !shouldShow;
-      if (shouldShow) {
-        project.classList.remove('show');
-        requestAnimationFrame(() => project.classList.add('show'));
-      }
-    });
-  });
-});
-
-// Muestra los detalles del proyecto en una ventana modal y permite cerrarla.
+// Amplía la imagen del proyecto en una ventana modal y permite cerrarla.
 const modal = document.querySelector('.modal');
 
 if (modal) {
-  const modalTitle = modal.querySelector('h3');
-  const modalText = modal.querySelector('p');
   const modalImage = modal.querySelector('.modal-image');
   const closeButton = modal.querySelector('.close');
   let activeProject = null;
@@ -151,17 +165,9 @@ if (modal) {
     }
   };
 
-  // Copia a la ventana los datos guardados en la tarjeta seleccionada.
+  // Muestra en la ventana la imagen asociada a la tarjeta seleccionada.
   projects.forEach((project) => {
     const openModal = () => {
-      if (modalTitle) {
-        modalTitle.textContent = project.dataset.title || '';
-      }
-
-      if (modalText) {
-        modalText.textContent = project.dataset.desc || '';
-      }
-
       const projectImage = project.querySelector('.project-image');
       if (modalImage && projectImage) {
         modalImage.src = projectImage.src;

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Portafolio de Bodelón Impresos, soluciones de impresión y papelería empresarial."
+      content="Portafolio de Bodelón Impresos, soluciones de impresión y papelería empresarial"
     >
     <title>Bodelón Impresos | Portafolio</title>
 
@@ -30,13 +30,13 @@
 
         <div class="links">
           <a href="#historia">Historia</a>
-          <a href="#trabajos">Trabajos</a>
-          <a href="#clientes">Clientes</a>
-          <a href="#productos">Productos</a>
           <a href="#proceso">Proceso</a>
+          <a href="#productos">Productos</a>
+          <a href="#trabajos">Catálogo</a>
+          <a href="#clientes">Nuestros clientes</a>
           <a
             class="whatsapp-link"
-            href="https://wa.me/56977997550?text=Hola%2C%20quiero%20contactarme%20con%20Bodel%C3%B3n%20Impresos."
+            href="https://wa.me/56977997550?text=Hola%2C%20quiero%20contactarme%20con%20Bodel%C3%B3n%20Impresos"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Escríbenos por WhatsApp"
@@ -54,19 +54,32 @@
     <main>
       <!-- Presentación principal con propuesta de valor y datos destacados. -->
       <section class="hero" id="inicio">
-        <div class="wrap">
-          <div class="eyebrow">Soluciones de impresión y papelería empresarial</div>
+        <div class="wrap hero-content">
+          <div class="hero-layout">
+            <div class="hero-copy">
+              <div class="eyebrow">Soluciones de impresión y papelería empresarial</div>
 
-          <h1>
-            Ideas impresas.<span>Impacto real.</span>
-          </h1>
+              <h1>
+                Ideas impresas<span>Impacto real</span>
+              </h1>
 
-          <p class="lead">
-            Transformamos conceptos en piezas gráficas cuidadas, funcionales y memorables
-            para organizaciones públicas y privadas.
-          </p>
+              <p class="lead">
+                Transformamos conceptos en piezas gráficas cuidadas, funcionales y memorables
+                para organizaciones públicas y privadas
+              </p>
 
-          <a class="cta" href="#trabajos">Explorar portafolio <b>→</b></a>
+              <a class="cta" href="#trabajos">Explorar portafolio <b>→</b></a>
+            </div>
+
+            <div class="glass-logo" role="img" aria-label="Bodelón Impresos">
+              <span class="glass-slab glass-slab-back" aria-hidden="true"></span>
+              <span class="glass-slab glass-slab-side" aria-hidden="true"></span>
+              <div class="glass-logo-face">
+                <img src="assets/LOGO BODELON.jpg" alt="">
+                <span class="glass-logo-shine" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
 
           <div class="stats">
             <div class="stat">
@@ -94,15 +107,15 @@
 
           <div class="reveal">
             <div class="kicker">Nuestra historia</div>
-            <h2>Experiencia que se nota.</h2>
+            <h2>Experiencia que se nota</h2>
             <p>
               Bodelón Impresos es una empresa con más de 20 años de experiencia en la
               industria gráfica, especializada en desarrollar y producir soluciones de
-              impresión para organizaciones públicas y privadas.
+              impresión para organizaciones públicas y privadas
             </p>
             <p>
               Nuestra trayectoria se apoya en la calidad, el cumplimiento de plazos y una
-              atención personalizada para responder a requerimientos específicos.
+              atención personalizada para responder a requerimientos específicos
             </p>
 
             <div class="checks">
@@ -114,30 +127,101 @@
         </div>
       </section>
 
-      <!-- Galería de proyectos; los atributos data-* alimentan filtros y ventana modal. -->
+      <!-- Etapas principales del proceso de trabajo y control de calidad. -->
+      <section class="process" id="proceso">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <div class="kicker">Control de calidad</div>
+              <h2>Cómo<br>trabajamos</h2>
+            </div>
+          </div>
+
+          <div class="steps">
+            <article class="step reveal">
+              <b>01</b>
+              <h3>Revisamos</h3>
+              <p>Validamos archivos, especificaciones y materiales antes de iniciar cada producción</p>
+            </article>
+
+            <article class="step reveal">
+              <b>02</b>
+              <h3>Producimos</h3>
+              <p>Supervisamos el proceso, el color y las terminaciones definidas para el proyecto</p>
+            </article>
+
+            <article class="step reveal">
+              <b>03</b>
+              <h3>Controlamos</h3>
+              <p>Revisamos calidad, cantidades y condiciones de entrega antes de finalizar</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lista de los principales productos y servicios de impresión. -->
+      <section class="products" id="productos">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <div class="kicker">Lo que hacemos</div>
+              <h2>Productos</h2>
+            </div>
+
+            <p class="section-copy">
+              Soluciones gráficas adaptadas al objetivo, volumen y terminación de cada proyecto
+            </p>
+          </div>
+
+          <div class="product-list">
+            <div class="product reveal">
+              <span class="num">01</span>
+              <h3>Papelería corporativa</h3>
+              <p>Carpetas, sobres, cuadernos personalizados, formularios y blocks</p>
+              <span class="arrow">↗</span>
+            </div>
+
+            <div class="product reveal">
+              <span class="num">02</span>
+              <h3>Publicaciones</h3>
+              <p>Revistas, catálogos, manuales, memorias corporativas y libros</p>
+              <span class="arrow">↗</span>
+            </div>
+
+            <div class="product reveal">
+              <span class="num">03</span>
+              <h3>Material promocional</h3>
+              <p>Tarjetas de presentación, flyers y volantes para comunicar tu marca</p>
+              <span class="arrow">↗</span>
+            </div>
+
+            <div class="product reveal">
+              <span class="num">04</span>
+              <h3>Terminaciones especiales</h3>
+              <p>Termolaminado, barniz, folía, troquelado y encuadernación</p>
+              <span class="arrow">↗</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Carrusel de categorías con vista filtrada de proyectos. -->
       <section id="trabajos">
         <div class="wrap">
           <div class="section-head reveal">
             <div>
               <div class="kicker">Selección de proyectos</div>
-              <h2>Nuestros<br>trabajos</h2>
+              <h2>Catálogo</h2>
             </div>
 
             <p class="section-copy">
               Una selección de nuestros proyectos de papelería, publicaciones y material
-              promocional, impresos con atención a cada detalle.
+              promocional, impresos con atención a cada detalle
             </p>
           </div>
 
-          <!-- Cada botón muestra los proyectos cuya categoría coincide con data-filter. -->
-          <div class="filters" role="group" aria-label="Filtrar proyectos">
-            <button class="filter active" type="button" data-filter="all" aria-pressed="true">Todos</button>
-            <button class="filter" type="button" data-filter="papeleria" aria-pressed="false">Papelería</button>
-            <button class="filter" type="button" data-filter="publicaciones" aria-pressed="false">Publicaciones</button>
-            <button class="filter" type="button" data-filter="promocional" aria-pressed="false">Promocional</button>
-          </div>
-
-          <div class="grid" aria-live="polite" aria-label="Galería de trabajos"></div>
+          <div class="catalog-carousel" role="group" aria-label="Categorías del catálogo"></div>
+          <div class="grid catalog-projects" aria-live="polite" aria-label="Galería de trabajos"></div>
         </div>
       </section>
 
@@ -176,95 +260,17 @@
         </div>
       </section>
 
-      <!-- Lista de los principales productos y servicios de impresión. -->
-      <section class="products" id="productos">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <div>
-              <div class="kicker">Lo que hacemos</div>
-              <h2>Productos</h2>
-            </div>
-
-            <p class="section-copy">
-              Soluciones gráficas adaptadas al objetivo, volumen y terminación de cada proyecto.
-            </p>
-          </div>
-
-          <div class="product-list">
-            <div class="product reveal">
-              <span class="num">01</span>
-              <h3>Papelería corporativa</h3>
-              <p>Carpetas, sobres, cuadernos personalizados, formularios y blocks.</p>
-              <span class="arrow">↗</span>
-            </div>
-
-            <div class="product reveal">
-              <span class="num">02</span>
-              <h3>Publicaciones</h3>
-              <p>Revistas, catálogos, manuales, memorias corporativas y libros.</p>
-              <span class="arrow">↗</span>
-            </div>
-
-            <div class="product reveal">
-              <span class="num">03</span>
-              <h3>Material promocional</h3>
-              <p>Tarjetas de presentación, flyers y volantes para comunicar tu marca.</p>
-              <span class="arrow">↗</span>
-            </div>
-
-            <div class="product reveal">
-              <span class="num">04</span>
-              <h3>Terminaciones especiales</h3>
-              <p>Termolaminado, barniz, folía, troquelado y encuadernación.</p>
-              <span class="arrow">↗</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Etapas principales del proceso de trabajo y control de calidad. -->
-      <section class="process" id="proceso">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <div>
-              <div class="kicker">Control de calidad</div>
-              <h2>Cómo<br>trabajamos</h2>
-            </div>
-          </div>
-
-          <div class="steps">
-            <article class="step reveal">
-              <b>01</b>
-              <h3>Revisamos</h3>
-              <p>Validamos archivos, especificaciones y materiales antes de iniciar cada producción.</p>
-            </article>
-
-            <article class="step reveal">
-              <b>02</b>
-              <h3>Producimos</h3>
-              <p>Supervisamos el proceso, el color y las terminaciones definidas para el proyecto.</p>
-            </article>
-
-            <article class="step reveal">
-              <b>03</b>
-              <h3>Controlamos</h3>
-              <p>Revisamos calidad, cantidades y condiciones de entrega antes de finalizar.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
     </main>
 
     <!-- Pie de página con información de la empresa y navegación secundaria. -->
     <footer>
       <div class="wrap">
-        <p class="footer-title">Damos forma<br>a tus ideas.</p>
+        <p class="footer-title">Damos forma<br>a tus ideas</p>
 
         <div class="footer-grid">
           <div>
             <h4>Bodelón Impresos</h4>
-            <p>Soluciones de impresión y papelería empresarial.</p>
+            <p>Soluciones de impresión y papelería empresarial</p>
           </div>
 
           <div>
@@ -289,14 +295,11 @@
       </div>
     </footer>
 
-    <!-- Ventana que JavaScript completa con los datos del proyecto seleccionado. -->
+    <!-- Ventana para ampliar la imagen del proyecto seleccionado. -->
     <div class="modal" aria-hidden="true">
-      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="Imagen del proyecto">
         <button class="close" type="button" aria-label="Cerrar">×</button>
-        <div class="kicker">Proyecto destacado</div>
         <img class="modal-image" alt="">
-        <h3 id="modal-title"></h3>
-        <p></p>
       </div>
     </div>
 
