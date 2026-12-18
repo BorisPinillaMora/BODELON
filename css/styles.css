@@ -78,9 +78,28 @@ nav {
   gap: 24px;
 }
 
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
 .brand img {
-  height: 94px;
+  display: block;
+  height: 68px;
   width: auto;
+  object-fit: contain;
+  transform-origin: center;
+  animation: header-logo-float 6s ease-in-out infinite;
+}
+
+@keyframes header-logo-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-0.35deg);
+  }
 }
 
 .links {
@@ -191,14 +210,12 @@ nav {
 }
 
 .hero-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
-  align-items: center;
-  gap: clamp(24px, 5vw, 72px);
+  display: block;
 }
 
 .hero-copy {
   min-width: 0;
+  max-width: 760px;
 }
 
 .glass-logo {
